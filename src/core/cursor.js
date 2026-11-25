@@ -5,6 +5,10 @@ import { gsap, isTouch } from './motion.js';
  * Elementos com [data-cursor="LABEL"] mostram um rótulo no anel;
  * links/botões aumentam o anel.
  */
+let api = { setLabel: () => {} };
+/** Define/limpa o rótulo do cursor manualmente (ex.: hover em objetos 3D). */
+export const setCursorLabel = (text) => api.setLabel(text);
+
 export function initCursor() {
   if (isTouch) return;
   document.documentElement.classList.add('has-cursor');
@@ -16,6 +20,12 @@ export function initCursor() {
   const ring = root.querySelector('.cursor-ring');
   const dot = root.querySelector('.cursor-dot');
   const label = root.querySelector('.cursor-label');
+  let manual = null;
+  api.setLabel = (text) => {
+    manual = text;
+    if (text) { label.textContent = text; root.classList.add('has-label'); }
+    else root.classList.remove('has-label');
+  };
   const pos = { x: innerWidth / 2, y: innerHeight / 2 };
   const ringPos = { ...pos };
   const setDot = { x: gsap.quickSetter(dot, 'x', 'px'), y: gsap.quickSetter(dot, 'y', 'px') };
@@ -37,6 +47,7 @@ export function initCursor() {
   });
 
   document.addEventListener('pointerover', (e) => {
+    if (manual) return;
     const labeled = e.target.closest('[data-cursor]');
     if (labeled) {
       label.textContent = labeled.dataset.cursor;

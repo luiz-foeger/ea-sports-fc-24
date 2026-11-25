@@ -40,6 +40,7 @@ export const groups = [
   { id: 'E', teams: ['belgium', 'slovakia', 'romania', 'ukraine'] },
   { id: 'F', teams: ['turkiye', 'georgia', 'portugal', 'czechia'] },
 ];
+for (const g of groups) for (const id of g.teams) teams[id].group = g.id;
 
 export const euroPalette = ['#e8202a', '#ffd400', '#00a650', '#111214', '#ffffff', '#2552a8', '#f47b20', '#18a0fb'];
 

@@ -239,12 +239,12 @@ export const buy = {
     },
   ],
   platforms: [
-    { id: 'ps5', label: 'PlayStation 5', icon: `${M}/platforms/ps5.svg`, color: '#0070d1' },
-    { id: 'ps4', label: 'PlayStation 4', icon: `${M}/platforms/ps4.svg`, color: '#003791' },
-    { id: 'xsx', label: 'Xbox Series X|S', icon: `${M}/platforms/xbox-series.svg`, color: '#107c10' },
-    { id: 'xone', label: 'Xbox One', icon: `${M}/platforms/xbox-one.svg`, color: '#0e6b0e' },
-    { id: 'switch', label: 'Nintendo Switch', icon: null, color: '#e60012' },
-    { id: 'pc', label: 'PC', icon: `${M}/platforms/pc.svg`, color: '#1b1f23' },
+    { id: 'ps5', label: 'PlayStation 5', short: 'PS5', icon: `${M}/platforms/ps5.svg`, color: '#0070d1' },
+    { id: 'ps4', label: 'PlayStation 4', short: 'PS4', icon: `${M}/platforms/ps4.svg`, color: '#003791' },
+    { id: 'xsx', label: 'Xbox Series X|S', short: 'XBOX SERIES X|S', icon: `${M}/platforms/xbox-series.svg`, color: '#107c10' },
+    { id: 'xone', label: 'Xbox One', short: 'XBOX ONE', icon: `${M}/platforms/xbox-one.svg`, color: '#0e6b0e' },
+    { id: 'switch', label: 'Nintendo Switch', short: 'NINTENDO SWITCH', icon: null, color: '#e60012' },
+    { id: 'pc', label: 'PC', short: 'PC', icon: `${M}/platforms/pc.svg`, color: '#1b1f23' },
   ],
   cta: 'Comprar na loja oficial',
 };

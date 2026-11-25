@@ -13,6 +13,8 @@ let lenis = null;
 
 /** Scroll suave (Lenis) sincronizado ao ticker do GSAP/ScrollTrigger. */
 export function initSmoothScroll() {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
   if (reducedMotion) return null;
   lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
