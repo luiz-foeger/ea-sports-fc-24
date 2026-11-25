@@ -273,7 +273,7 @@ body::after {
 .site-footer { position: relative; padding: 120px var(--pad) 40px; border-top: 1px solid var(--line); overflow: hidden; }
 .footer-big {
   font-weight: 900; font-style: italic; font-stretch: 125%; text-transform: uppercase;
-  font-size: clamp(44px, 10.2vw, 210px); line-height: 0.8; letter-spacing: -0.03em;
+  font-size: clamp(24px, 7.8vw, 170px); line-height: 0.85; letter-spacing: -0.03em;
   color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
   white-space: nowrap;
 }

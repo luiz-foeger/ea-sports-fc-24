@@ -369,7 +369,7 @@ export function createHeroScene(container, { interactionRoot = container, onKick
     camera.fov = state.mobile ? 46 : 34;
     camera.updateProjectionMatrix();
     if (state.mobile) {
-      state.home.set(0, 1.55, 0); state.camBase.set(0, 1.2, 11); state.look.set(0, 0.9, 0);
+      state.home.set(0, 1.6, 0); state.camBase.set(0, 1.2, 11); state.look.set(0, -1.0, 0);
     } else {
       const shift = Math.min(2.6, 1.2 + (w / h - 1) * 1.4);
       state.home.set(shift, 0.65, 0); state.camBase.set(0, 1.1, 10); state.look.set(0, 0.55, 0);

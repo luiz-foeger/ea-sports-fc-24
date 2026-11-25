@@ -328,10 +328,19 @@
   .mode-n { top: auto; bottom: 36px; left: auto; right: 22px; }
 }
 @media (max-width: 760px) {
-  .hero-vignette { background: linear-gradient(0deg, var(--bg) 8%, rgba(5, 6, 7, 0.75) 45%, rgba(5, 6, 7, 0) 70%); }
-  .hero-content { bottom: 120px; gap: 18px; }
-  .hero-title { font-size: clamp(54px, 16vw, 96px); }
-  .hero-ctas .btn { --bh: 50px; padding: 0 22px; font-size: 12px; }
+  .hero-vignette { background: linear-gradient(0deg, var(--bg) 8%, rgba(5, 6, 7, 0.75) 40%, rgba(5, 6, 7, 0) 60%); }
+  .hero-content { bottom: 104px; gap: 16px; }
+  .hero-title { font-size: clamp(50px, 14.5vw, 90px); }
+  .hero-lead { font-size: 15px; }
+  .hero-platforms { display: none; }
+  .hero-ctas { gap: 10px; }
+  .hero-ctas .btn { --bh: 48px; padding: 0 18px; font-size: 11px; gap: 10px; }
+  .reveal-title { font-size: 8.4vw; }
+  .euro-stripes { bottom: -42%; height: 50%; }
+  .euro-teaser-inner::before { inset: -6% -30%; background: radial-gradient(closest-side, rgba(20, 50, 140, 0.96), rgba(20, 50, 140, 0.85) 70%, transparent); }
+  .buy-cta .btn { width: 100%; justify-content: center; padding: 0 16px; font-size: 12px; }
+  .platform-name { font-size: 9px; letter-spacing: 0.02em; text-align: center; padding: 0 4px; }
+  .platform img { height: 16px; }
   .hud-hint { display: none; }
   .hero-hud { bottom: 24px; }
   .header-actions .btn { display: none; }

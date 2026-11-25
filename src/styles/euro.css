@@ -154,10 +154,15 @@
   .e-mode { width: 100%; min-height: 300px; }
 }
 @media (max-width: 760px) {
-  .e-hero-stage { left: 0; bottom: 35%; }
-  .e-hero::after { background: linear-gradient(0deg, var(--bg) 10%, rgba(6, 20, 58, 0.6) 50%, rgba(6, 20, 58, 0) 70%); }
-  .e-hero-logo { width: 130px; }
-  .e-hero-title { font-size: clamp(52px, 15vw, 90px); }
+  .e-hero-stage { left: 0; top: 60px; bottom: auto; height: 36vh; }
+  .e-hero::after { background: linear-gradient(0deg, var(--bg) 6%, rgba(6, 20, 58, 0.55) 45%, rgba(6, 20, 58, 0) 58%); }
+  .e-hero-content { bottom: 96px; gap: 14px; }
+  .e-hero-logo { display: none; }
+  .e-hero-title { font-size: clamp(48px, 14vw, 86px); }
+  .e-hero-content .lead { font-size: 15px; }
+  .e-hero-content .hero-ctas { gap: 10px; }
+  .e-hero-content .btn { --bh: 46px; padding: 0 16px; font-size: 11px; gap: 8px; }
+  .e-st-city { font-size: 24px; }
   .e-group-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
   .e-team-info strong { font-size: 15px; }
   .e-cards { grid-template-columns: repeat(2, 1fr); }
