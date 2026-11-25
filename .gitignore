@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vercel
+.vscode/*
+!.vscode/extensions.json
+# Fontes brutas dos assets (ficam no repositório v1 / fora do git)
+assets-src/
