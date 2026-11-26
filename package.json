@@ -1,9 +1,9 @@
 {
-  "name": "ea-sports-fc-remake",
+  "name": "ea-sports-fc-24",
   "private": true,
-  "version": "2.0.0",
+  "version": "1.0.0",
   "type": "module",
-  "description": "Remake imersivo da landing page EA SPORTS FC 24 com Three.js, GSAP e motion graphics.",
+  "description": "Experiência web interativa do EA SPORTS FC™ 24 com Three.js, GSAP e motion graphics 2.5D.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

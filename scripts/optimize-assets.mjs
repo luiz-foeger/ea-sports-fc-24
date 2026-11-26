@@ -1,11 +1,11 @@
 /**
- * Otimiza os assets do projeto original (v1) para a web.
+ * Otimiza imagens e vídeos brutos de mídia para a web.
  * - Imagens -> WebP redimensionadas (sharp)
- * - Vídeos  -> MP4 H.264 leve, sem áudio, com faststart + poster WebP (ffmpeg-static)
+ * - Vídeos  -> MP4 H.264 leve, sem áudio, com faststart + poster JPG (ffmpeg-static)
  *
  * Uso:
  *   npm --prefix scripts install   (apenas uma vez)
- *   npm run optimize               (SRC padrão: ../ea-sports-fc-original/assets)
+ *   npm run optimize               (SRC padrão: ./assets-src)
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
@@ -23,7 +23,7 @@ try {
 }
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = resolve(process.env.SRC ?? join(root, '..', 'ea-sports-fc-original', 'assets'));
+const SRC = resolve(process.env.SRC ?? join(root, 'assets-src'));
 const OUT = join(root, 'public', 'media');
 
 const ensure = (p) => mkdirSync(dirname(p), { recursive: true });

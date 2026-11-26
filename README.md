@@ -7,10 +7,10 @@
 ## ✨ Destaques
 
 - **Hero Cinematográfica com Motion 2.5D:** abertura em camadas com chegada do Erling Haaland, rastros holográficos, onda de choque no gramado e emenda no loop do estádio com atmosfera WebGL.
-- **Física em Campo 3D (Three.js):** bola procedural com 32 painéis em shader Voronoi (sem modelos externos), refletores de estádio, partículas, bloom e 4 assinaturas de chute com som sintetizado via Web Audio API.
+- **Física em Campo 3D (Three.js):** bola procedural com 32 painéis em shader Voronoi (sem modelos externos), refletores de estádio, partículas, bloom, 6 assinaturas icônicas com alternador **Nível +** em ouro e som de chute sintetizado via Web Audio API.
 - **Ultimate Team em 3D:** carrossel 3D em anel com 6 craques oficiais (notas base reais e artworks do jogo), brilho holográfico seguindo o cursor e giro 180° para ver os atributos.
-- **Estojo 3D de Compra:** capas oficiais reais das edições **Padrão** (Haaland) e **Ultimate** (31 craques), seletor de plataformas com ícones oficiais (PlayStation, Xbox, Nintendo Switch, Steam e Epic Games) e links diretos para as lojas.
-- **Página UEFA EURO 2024™:** troféu 3D procedural rodeado pelas 24 seleções clicáveis, grupos interativos, 10 estádios oficiais, cartas especiais e celebração da campeã.
+- **Estojo Físico 3D de Compra:** mídia física arredondada com capas oficiais (**Padrão**, **Ultimate** e **contracapa brasileira**), lombada oficial, filme plástico protetor brilhante, seletor de plataformas com logos vetoriais (PlayStation, Xbox, Nintendo Switch, Steam e Epic Games) e links diretos para as lojas.
+- **Página UEFA EURO 2024™:** troféu Henri Delaunay 3D rodeado por duas coroas com as 24 seleções clicáveis, grupos interativos, 10 estádios alemães com fotos reais, cartas especiais com brilho holográfico recortado no escudo e celebração da campeã.
 
 ## 🛠 Stack
 

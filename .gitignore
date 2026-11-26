@@ -5,5 +5,5 @@ dist
 .vercel
 .vscode/*
 !.vscode/extensions.json
-# Fontes brutas dos assets (ficam no repositório v1 / fora do git)
+# Fontes brutas de mídia (fora do git)
 assets-src/
