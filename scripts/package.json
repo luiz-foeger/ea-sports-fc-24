@@ -1,0 +1,10 @@
+{
+  "name": "ea-sports-fc-media-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Dependências isoladas do script de otimização de mídias (não instaladas no deploy da Vercel).",
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "sharp": "^0.34.0"
+  }
+}

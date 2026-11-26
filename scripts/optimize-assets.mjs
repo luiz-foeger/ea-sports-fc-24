@@ -3,14 +3,24 @@
  * - Imagens -> WebP redimensionadas (sharp)
  * - Vídeos  -> MP4 H.264 leve, sem áudio, com faststart + poster WebP (ffmpeg-static)
  *
- * Uso: npm run optimize  (SRC padrão: ../ea-sports-fc-original/assets)
+ * Uso:
+ *   npm --prefix scripts install   (apenas uma vez)
+ *   npm run optimize               (SRC padrão: ../ea-sports-fc-original/assets)
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, parse, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
-import ffmpeg from 'ffmpeg-static';
+
+let sharp;
+let ffmpeg;
+try {
+  ({ default: sharp } = await import('sharp'));
+  ({ default: ffmpeg } = await import('ffmpeg-static'));
+} catch {
+  console.error('Dependências de otimização não encontradas. Rode primeiro: npm --prefix scripts install');
+  process.exit(1);
+}
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(process.env.SRC ?? join(root, '..', 'ea-sports-fc-original', 'assets'));
