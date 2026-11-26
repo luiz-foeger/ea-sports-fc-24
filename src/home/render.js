@@ -1,9 +1,11 @@
 import {
-  hero, stats, reveal, tech, playstyles, idols, marquee, modes, euroTeaser, buy, media,
+  site, hero, stats, reveal, tech, physics, idols, marquee, modes, euroTeaser, buy, media,
 } from '../content/index.js';
 import { btn, icons } from '../core/layout.js';
 
 const lines = (arr, cls = '') => arr.map((l) => `<span class="line ${cls}"><span>${l}</span></span>`).join('');
+
+const replayIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 
 export const badgeSVG = (id, plus = false) => `
   <svg class="ps-badge ${plus ? 'is-plus' : ''}" viewBox="0 0 100 100" aria-hidden="true">
@@ -15,13 +17,33 @@ export const badgeSVG = (id, plus = false) => `
 
 const ball = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z" fill="currentColor"/><path d="M12 7V2M16 10l5-2M14.5 14.5 17 19M9.5 14.5 7 19M8 10 3 8"/></svg>';
 
+function heroVideoTag(cls) {
+  return `<video class="${cls}" autoplay muted loop playsinline preload="metadata" poster="${media.heroPoster}">
+    <source src="${media.heroVideo.replace('.mp4', '-mobile.mp4')}" type="video/mp4" media="(max-width: 760px)" />
+    <source src="${media.heroVideo}" type="video/mp4" />
+  </video>`;
+}
+
+/** Hero cinematográfica limpa: motion 2.5D do Haaland chegando na bola + atmosfera WebGL. */
 function heroHTML() {
   return `
-  <section class="hero" id="inicio" aria-label="Apresentação">
-    <div class="hero-stage webgl-only"></div>
-    <img class="hero-fallback" src="${media.heroPoster}" alt="" />
+  <section class="hero hero-a has-intro motion-intro" id="inicio" aria-label="Apresentação">
+    <div class="hero-media-wrap">
+      <img class="hero-plate" src="${media.heroPlate}" srcset="${media.heroPlateMobile} 960w, ${media.heroPlate} 1920w" sizes="100vw" alt="" />
+      ${heroVideoTag('hero-video')}
+      <canvas class="hero-fx-canvas" aria-hidden="true"></canvas>
+      <div class="hero-haaland-rig" aria-hidden="true">
+        <img class="hero-ghost g3" src="${media.heroCutout}" srcset="${media.heroCutoutMobile} 960w, ${media.heroCutout} 1920w" sizes="100vw" alt="" />
+        <img class="hero-ghost g2" src="${media.heroCutout}" srcset="${media.heroCutoutMobile} 960w, ${media.heroCutout} 1920w" sizes="100vw" alt="" />
+        <img class="hero-ghost g1" src="${media.heroCutout}" srcset="${media.heroCutoutMobile} 960w, ${media.heroCutout} 1920w" sizes="100vw" alt="" />
+        <img class="hero-cutout" src="${media.heroCutout}" srcset="${media.heroCutoutMobile} 960w, ${media.heroCutout} 1920w" sizes="100vw" alt="" />
+      </div>
+    </div>
+    <div class="hero-atmo webgl-only" aria-hidden="true"></div>
     <div class="hero-vignette"></div>
+    <button class="icon-btn hero-rewatch" type="button" data-intro-replay aria-label="Rever entrada" title="Rever entrada" data-hover>${replayIcon}</button>
     <div class="hero-content">
+      <img class="hero-lockup" src="${site.logoEA}" alt="EA SPORTS FC" />
       <span class="kicker hero-kicker">${hero.eyebrow}</span>
       <h1 class="display hero-title">${lines(hero.titleLines)}</h1>
       <p class="lead hero-lead">${hero.description}</p>
@@ -32,8 +54,6 @@ function heroHTML() {
       <p class="hero-platforms mono">${hero.platforms}</p>
     </div>
     <div class="hero-hud">
-      <div class="hud-kicks mono webgl-only"><span class="hud-label">Chutes</span><strong data-kicks>00</strong></div>
-      <div class="hud-hint mono webgl-only"><span class="hud-dot"></span>${hero.hint}</div>
       <div class="hud-scroll mono"><span>Role</span><i></i></div>
     </div>
   </section>`;
@@ -71,7 +91,7 @@ function revealHTML() {
 function techHTML() {
   return `
   <section class="tech section" aria-label="Tecnologia">
-    <video class="tech-bg" muted loop playsinline preload="none" data-lazy-video data-src="${media.heroVideo}" data-src-mobile="${media.heroVideo.replace('.mp4', '-mobile.mp4')}" poster="${media.heroPoster}"></video>
+    <video class="tech-bg" muted loop playsinline preload="none" data-lazy-video data-src="${media.ambient}" poster="${media.ambient.replace('.mp4', '-poster.jpg')}"></video>
     <div class="tech-grid">
       ${tech.map((t) => `
         <article class="tech-card" data-tilt data-reveal>
@@ -84,39 +104,45 @@ function techHTML() {
   </section>`;
 }
 
-function playstylesHTML() {
-  const ps = playstyles;
+/** Seção unificada: Física em Campo + melhores elementos dos Estilos de Jogo + Bola 3D. */
+function physicsHTML() {
+  const p0 = physics.presets[0];
   return `
-  <section class="playstyles section" id="estilos" aria-label="Estilos de jogo">
-    <div class="ps-layout">
-      <div class="ps-intro">
-        <div class="section-head">
-          <span class="kicker">${ps.kicker}</span>
-          <h2 class="display split-lines">${lines(ps.title)}</h2>
-          <p class="lead">${ps.text}</p>
-        </div>
-        <div class="ps-detail" aria-live="polite">
-          <div class="ps-detail-badge"></div>
-          <div>
-            <span class="ps-detail-cat mono"></span>
-            <h3 class="ps-detail-name"></h3>
-            <p class="ps-detail-desc"></p>
-            <label class="ps-plus-toggle">
-              <input type="checkbox" /><span class="switch"></span><span class="mono">Estilo de Jogo+</span>
+  <section class="ball-lab" id="fisica" aria-label="Física em campo 3D" style="--lab-accent:${p0.color}">
+    <div class="ball-lab-stage webgl-only"></div>
+    <div class="ball-lab-vignette"></div>
+    <div class="ball-lab-content">
+      <span class="kicker">${physics.kicker}</span>
+      <h2 class="display split-lines">${lines(physics.title)}</h2>
+      <p class="lead">${physics.text}</p>
+      <div class="lab-presets" role="group" aria-label="Assinatura de chute">
+        ${physics.presets.map((p, i) => `
+          <button class="lab-preset ${i === 0 ? 'is-active' : ''}" data-preset="${p.id}" style="--lc:${p.color}" data-hover>
+            <i></i>${p.label}
+          </button>`).join('')}
+      </div>
+      <div class="lab-card" data-lab-card>
+        <button class="lab-card-badge" type="button" data-lab-badge aria-label="Testar assinatura na bola 3D" data-hover>
+          ${badgeSVG(p0.id, false)}
+        </button>
+        <div class="lab-card-info">
+          <div class="lab-card-top">
+            <span class="lab-card-cat mono" data-lab-cat>${p0.cat}</span>
+            <label class="ps-plus-toggle" data-hover>
+              <input type="checkbox" data-lab-plus />
+              <span class="toggle-track"><i></i></span>
+              <span class="mono">Nível +</span>
             </label>
           </div>
+          <h3 class="lab-card-title" data-lab-title>${p0.label}</h3>
+          <p class="lab-card-desc" data-lab-desc>${p0.desc}</p>
         </div>
       </div>
-      <div class="ps-board">
-        <div class="ps-filters" role="tablist">
-          ${ps.categories.map((c, i) => `<button class="ps-filter ${i === 0 ? 'is-active' : ''}" role="tab" data-cat="${c}">${c}</button>`).join('')}
-        </div>
-        <ul class="ps-grid">
-          ${ps.items.map((it) => `
-            <li class="ps-item" data-cat="${it.cat}">
-              <button data-ps="${it.id}" aria-label="${it.name}">${badgeSVG(it.id)}<span class="ps-name">${it.name}</span></button>
-            </li>`).join('')}
-        </ul>
+    </div>
+    <div class="ball-lab-hud">
+      <div class="lab-telemetry">
+        <div class="hud-kicks mono"><span class="hud-label">Chutes</span><strong data-kicks>00</strong></div>
+        <div class="hud-kicks mono"><span class="hud-label">Rotação</span><strong data-rpm>035</strong><small>RPM</small></div>
       </div>
     </div>
   </section>`;
@@ -126,9 +152,8 @@ export const statLabels = { RIT: 'Ritmo', FIN: 'Finalização', PAS: 'Passe', DR
 
 function cardHTML(p, i) {
   const s = Object.entries(p.stats);
-  const tier = p.special === 'TOTY' ? 'toty' : p.special === 'EVO' ? 'evo' : 'gold';
   return `
-  <div class="ut-card tier-${tier}" data-index="${i}" style="--focus:${p.focus}">
+  <div class="ut-card tier-gold" data-index="${i}" style="--focus:${p.focus}">
     <div class="ut-inner">
       <div class="ut-face ut-front">
         <div class="ut-photo" style="background-image:url(${p.img})"></div>
@@ -136,7 +161,6 @@ function cardHTML(p, i) {
         <div class="ut-top">
           <div class="ut-rating">${p.rating}</div>
           <div class="ut-pos">${p.pos}</div>
-          ${p.special ? `<div class="ut-special mono">${p.special}</div>` : ''}
         </div>
         <div class="ut-bottom">
           <div class="ut-name">${p.short}</div>
@@ -145,16 +169,13 @@ function cardHTML(p, i) {
         </div>
       </div>
       <div class="ut-face ut-back">
-        <div class="ut-back-head"><span class="mono">${p.pos} · ${p.rating}</span><strong>${p.name}</strong></div>
+        <div class="ut-back-head"><span class="mono">${p.pos} · ${p.rating} OVR</span><strong>${p.name}</strong></div>
         <ul class="ut-bars">
           ${s.map(([k, v]) => `<li><span>${statLabels[k]}</span><i style="--v:${v}%"></i><b>${v}</b></li>`).join('')}
         </ul>
         <div class="ut-plus">
-          <span class="mono">Estilos de Jogo+</span>
-          <div>${p.plus.map((n) => {
-            const item = playstyles.items.find((x) => x.name === n);
-            return `<span class="ut-plus-item">${badgeSVG(item?.id ?? '??', true)}${n}</span>`;
-          }).join('')}</div>
+          <span class="mono">Destaques em campo</span>
+          <div>${p.plus.map((item) => `<span class="ut-plus-item">${badgeSVG(item.id, item.name.endsWith('+'))}${item.name}</span>`).join('')}</div>
         </div>
       </div>
     </div>
@@ -232,7 +253,7 @@ function buyHTML() {
     <div class="buy-layout">
       <div class="buy-stage" data-cursor="GIRE">
         <div class="buy-canvas webgl-only"></div>
-        <img class="buy-fallback" src="${buy.cover}" alt="Capa EA SPORTS FC 24" loading="lazy" />
+        <img class="buy-fallback" src="${buy.covers.standard}" alt="Capa EA SPORTS FC 24" loading="lazy" />
         <div class="buy-floor"></div>
       </div>
       <div class="buy-panel">
@@ -253,13 +274,15 @@ function buyHTML() {
           <div class="platforms">
             ${buy.platforms.map((p, i) => `
               <button class="platform ${i === 0 ? 'is-active' : ''}" data-platform="${p.id}" style="--pc:${p.color}" aria-label="${p.label}">
-                ${p.icon ? `<img src="${p.icon}" alt="" />` : `<span class="platform-text">Switch</span>`}
+                <span class="platform-icons">
+                  ${p.icons.map((ic) => `<img src="${ic.src}" alt="${ic.alt}" class="${ic.cls || ''}" />`).join('')}
+                </span>
                 <span class="platform-name">${p.label}</span>
               </button>`).join('')}
           </div>
         </div>
         <div class="buy-cta">
-          ${btn({ label: buy.cta, href: '#', attrs: 'data-store target="_blank" rel="noopener"' })}
+          <div class="buy-actions"></div>
           <span class="buy-summary mono"></span>
         </div>
       </div>
@@ -274,7 +297,7 @@ export function renderHome() {
       ${statsHTML()}
       ${revealHTML()}
       ${techHTML()}
-      ${playstylesHTML()}
+      ${physicsHTML()}
       ${idolsHTML()}
       ${marqueeHTML()}
       ${modesHTML()}
