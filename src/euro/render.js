@@ -23,7 +23,7 @@ function heroHTML() {
         ${btn({ label: 'Voltar ao FC 24', href: '/', cls: 'btn-ghost', icon: '' })}
       </div>
     </div>
-    <div class="hero-hud"><div class="hud-hint mono webgl-only"><span class="hud-dot"></span>${h.hint}</div><div class="hud-scroll mono"><span>Role</span><i></i></div></div>
+    <div class="hero-hud"><div class="hud-scroll mono"><span>Role</span><i></i></div></div>
   </section>`;
 }
 
@@ -95,7 +95,7 @@ function stadiumsHTML() {
     </div>
     <ul class="e-stadium-list">
       ${stadiums.map((s, i) => `
-        <li class="e-stadium" data-img="${i % 3}">
+        <li class="e-stadium" data-img="${i}">
           <span class="e-st-n mono">${String(i + 1).padStart(2, '0')}</span>
           <span class="e-st-city">${s.city}</span>
           <span class="e-st-name">${s.name}</span>
@@ -104,7 +104,7 @@ function stadiumsHTML() {
         </li>`).join('')}
     </ul>
     <div class="e-stadium-preview" aria-hidden="true">
-      <img src="/media/scenes/stadium-2.webp" alt="" /><img src="/media/euro/euro-hero.webp" alt="" /><img src="/media/scenes/stadium-1.webp" alt="" />
+      ${stadiums.map((s) => `<img src="${s.img}" alt="" loading="lazy" />`).join('')}
     </div>
   </section>`;
 }

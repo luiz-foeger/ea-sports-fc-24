@@ -67,16 +67,16 @@ export const euroModes = [
 ];
 
 export const stadiums = [
-  { city: 'Berlim', name: 'Olympiastadion Berlin', cap: 71000, note: 'Palco da final' },
-  { city: 'Munique', name: 'Munich Football Arena', cap: 66000, note: 'Jogo de abertura' },
-  { city: 'Dortmund', name: 'BVB Stadion Dortmund', cap: 62000, note: 'Semifinal' },
-  { city: 'Stuttgart', name: 'Stuttgart Arena', cap: 51000 },
-  { city: 'Gelsenkirchen', name: 'Arena AufSchalke', cap: 50000 },
-  { city: 'Hamburgo', name: 'Volksparkstadion', cap: 50000 },
-  { city: 'Frankfurt', name: 'Frankfurt Arena', cap: 48000 },
-  { city: 'Düsseldorf', name: 'Düsseldorf Arena', cap: 47000 },
-  { city: 'Colônia', name: 'Cologne Stadium', cap: 47000 },
-  { city: 'Leipzig', name: 'Leipzig Stadium', cap: 42000 },
+  { city: 'Berlim', name: 'Olympiastadion Berlin', cap: 71000, note: 'Palco da final', img: `${M}/euro/stadiums/berlin.webp` },
+  { city: 'Munique', name: 'Munich Football Arena', cap: 66000, note: 'Jogo de abertura', img: `${M}/euro/stadiums/munich.webp` },
+  { city: 'Dortmund', name: 'BVB Stadion Dortmund', cap: 62000, note: 'Semifinal', img: `${M}/euro/stadiums/dortmund.webp` },
+  { city: 'Stuttgart', name: 'Stuttgart Arena', cap: 51000, img: `${M}/euro/stadiums/stuttgart.webp` },
+  { city: 'Gelsenkirchen', name: 'Arena AufSchalke', cap: 50000, img: `${M}/euro/stadiums/gelsenkirchen.webp` },
+  { city: 'Hamburgo', name: 'Volksparkstadion', cap: 50000, img: `${M}/euro/stadiums/hamburg.webp` },
+  { city: 'Frankfurt', name: 'Frankfurt Arena', cap: 48000, img: `${M}/euro/stadiums/frankfurt.webp` },
+  { city: 'Düsseldorf', name: 'Düsseldorf Arena', cap: 47000, img: `${M}/euro/stadiums/dusseldorf.webp` },
+  { city: 'Colônia', name: 'Cologne Stadium', cap: 47000, img: `${M}/euro/stadiums/cologne.webp` },
+  { city: 'Leipzig', name: 'Leipzig Stadium', cap: 42000, img: `${M}/euro/stadiums/leipzig.webp` },
 ];
 
 export const featured = {

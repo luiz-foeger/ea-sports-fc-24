@@ -94,26 +94,22 @@ export function createEuroScene(container, { teams, onTeam, tooltip }) {
   glow.rotation.x = -Math.PI / 2; glow.position.y = -0.21;
   scene.add(glow);
 
-  // Coroa inclinada de seleções (estilo anel de Saturno): passa à frente
-  // abaixo da taça e por trás acima dela, sem esconder o troféu.
-  const tilt = new THREE.Group();
-  tilt.position.y = 1.25;
-  tilt.rotation.x = 0.26;
-  tilt.rotation.z = -0.08;
-  scene.add(tilt);
+  // Duas coroas verticais de 12 seleções cada orbitando o troféu Henri Delaunay
   const orbit = new THREE.Group();
-  tilt.add(orbit);
+  scene.add(orbit);
   const loader = new THREE.TextureLoader();
   const cards = [];
   const list = Object.values(teams);
-  const R = 4.3;
+  const PER = 12;
+  const R = 3.55;
   list.forEach((t, i) => {
-    const ang = (i / list.length) * Math.PI * 2;
+    const row = Math.floor(i / PER);
+    const ang = ((i % PER) / PER) * Math.PI * 2 + row * (Math.PI / PER);
     const tex = loader.load(t.img);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), flagMaterial(tex));
-    const y = 0;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 0.96), flagMaterial(tex));
+    const y = row === 0 ? 0.58 : 1.92;
     mesh.position.set(Math.sin(ang) * R, y, Math.cos(ang) * R);
     mesh.lookAt(mesh.position.x * 2, y, mesh.position.z * 2);
     mesh.userData = { team: t, baseY: y, ang, hover: 0 };
@@ -249,9 +245,9 @@ export function createEuroScene(container, { teams, onTeam, tooltip }) {
     });
 
     const p = st.progress;
-    tmp.set(st.mouse.x * 0.6, 3.3 + st.mouse.y * 0.35 + p * 1.2, 11.5 - p * 2);
+    tmp.set(st.mouse.x * 0.6, 2.35 + st.mouse.y * 0.35 + p * 1.2, 11.4 - p * 2);
     camera.position.lerp(tmp, 1 - Math.exp(-dt * 3));
-    camera.lookAt(0, 1.2 + p * 0.8, 0);
+    camera.lookAt(0, 1.32 + p * 0.7, 0);
     cMat.uniforms.uTime.value = t;
     renderer.render(scene, camera);
   });

@@ -1,11 +1,11 @@
 import './styles/base.css';
 import './styles/home.css';
 import './styles/euro.css';
-import { gsap, ScrollTrigger, initSmoothScroll, reducedMotion, isTouch, getLenis } from './core/motion.js';
+import { gsap, ScrollTrigger, initSmoothScroll, scrollToHash, reducedMotion, isTouch, getLenis } from './core/motion.js';
 import { initCursor, initMagnetic } from './core/cursor.js';
 import {
   headerHTML, footerHTML, preloaderHTML, wipeHTML, initHeader, runPreloader,
-  initPageTransitions, initCounters, initReveals,
+  initPageTransitions, revealPageTransition, initCounters, initReveals,
 } from './core/layout.js';
 import { initSplitHeadings, initTilt } from './core/effects.js';
 import { sfxTick, sfxWhistle } from './core/audio.js';
@@ -16,7 +16,7 @@ import { hasWebGL } from './three/utils.js';
 /* ── Render ─────────────────────────────────────────── */
 document.getElementById('app').innerHTML = [
   preloaderHTML('Carregando 24 seleções e 10 estádios'),
-  wipeHTML(['#2552a8', '#e8202a', '#ffd400', '#00a650', '#111214']),
+  wipeHTML(),
   headerHTML({ base: '/' }),
   renderEuro(),
   footerHTML(),
@@ -174,7 +174,10 @@ initMagnetic();
 
 /* ── Preloader → intro ──────────────────────────────── */
 const img = (src) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
-await runPreloader([document.fonts.ready, sceneReady, img('/media/euro/logo-side.webp'), ...Object.values(teams).slice(0, 8).map((t) => img(t.img))], { minTime: 1100 });
+const { fromTransition } = await runPreloader(
+  [document.fonts.ready, sceneReady, img('/media/euro/logo-side.webp'), ...Object.values(teams).slice(0, 8).map((t) => img(t.img))],
+  { minTime: 1100 },
+);
 
 const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
 intro
@@ -186,4 +189,8 @@ intro
 if (scene) intro.add(scene.intro(), 0.1);
 
 ScrollTrigger.refresh();
+if (scrollToHash({ immediate: fromTransition }) && location.hash !== '#top') {
+  intro.progress(1);
+}
+revealPageTransition();
 addEventListener('load', () => ScrollTrigger.refresh());
