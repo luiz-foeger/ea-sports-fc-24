@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, getLenis, startScroll, reducedMotion } from './motion.js';
+import { gsap, ScrollTrigger, getLenis, startScroll, reducedMotion, normalizePath } from './motion.js';
 import { toggleSound, onSoundChange, sfxTick } from './audio.js';
 import { site, nav } from '../content/index.js';
 
@@ -28,13 +28,12 @@ export function headerHTML({ base = '' } = {}) {
   <header class="site-header" id="top">
     <a class="brand" href="/" aria-label="${site.name} — início">
       <img src="${site.logo}" alt="${site.name}" width="120" height="26" />
-      <span class="brand-sep"></span><span class="brand-tag">REMAKE · V2</span>
     </a>
     <nav class="nav" aria-label="Principal">${links}
       <a href="${site.supportUrl}" target="_blank" rel="noopener">Suporte ${icons.external}</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn sound-toggle" aria-label="Ativar som ambiente" aria-pressed="false" data-hover>
+      <button class="icon-btn sound-toggle" aria-label="Desativar som do chute" aria-pressed="true" data-hover>
         <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
       </button>
       ${btn({ label: 'Comprar', href: `${base}#comprar`, cls: 'btn-primary btn-sm' })}
@@ -54,12 +53,13 @@ export function footerHTML() {
         <p class="footer-note">Projeto conceitual de portfólio, sem fins comerciais e sem afiliação com a Electronic Arts ou a UEFA. Marcas e imagens pertencem aos seus donos.</p>
       </div>
       <div><h4>Navegar</h4><ul>
-        <li><a href="/#jogo">O Jogo</a></li><li><a href="/#idolos">Ídolos</a></li>
-        <li><a href="/#modos">Modos</a></li><li><a href="/euro.html">EURO 2024</a></li></ul></div>
+        <li><a href="/#jogo">O Jogo</a></li><li><a href="/#fisica">Física 3D</a></li>
+        <li><a href="/#idolos">Ídolos</a></li><li><a href="/#modos">Modos</a></li>
+        <li><a href="/euro.html">EURO 2024</a></li></ul></div>
       <div><h4>Suporte</h4><ul>
         <li><a href="${site.supportUrl}" target="_blank" rel="noopener">Central de ajuda</a></li>
-        <li><a href="${site.storeUrl}" target="_blank" rel="noopener">Site oficial</a></li>
-        <li><a href="${site.author.github}" target="_blank" rel="noopener">Versão v1 (2024)</a></li></ul></div>
+        <li><a href="${site.storeUrl}" target="_blank" rel="noopener">Site oficial EA</a></li>
+        <li><a href="/#comprar">Edições e lojas</a></li></ul></div>
       <div><h4>Autor</h4><ul>
         <li><a href="${site.author.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="${site.author.instagram}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
@@ -84,7 +84,8 @@ export function preloaderHTML(tip) {
   </div>`;
 }
 
-export const wipeHTML = (colors) => `<div class="page-wipe" aria-hidden="true">${colors.map((c) => `<i style="background:${c}"></i>`).join('')}</div>`;
+export const WIPE_COLORS = ['#e8202a', '#ffd400', '#00a650', '#2552a8', '#111214'];
+export const wipeHTML = (colors = WIPE_COLORS) => `<div class="page-wipe" aria-hidden="true">${colors.map((c) => `<i style="background:${c}"></i>`).join('')}</div>`;
 
 /** Comportamento do header: esconde ao descer, mostra ao subir, menu mobile, som. */
 export function initHeader() {
@@ -114,7 +115,7 @@ export function initHeader() {
   onSoundChange((on) => {
     document.body.classList.toggle('is-sound-on', on);
     soundBtn.setAttribute('aria-pressed', on);
-    soundBtn.setAttribute('aria-label', on ? 'Desativar som ambiente' : 'Ativar som ambiente');
+    soundBtn.setAttribute('aria-label', on ? 'Desativar som do chute' : 'Ativar som do chute');
   });
 
   document.querySelectorAll('[data-top]').forEach((a) => a.addEventListener('click', (e) => {
@@ -125,12 +126,25 @@ export function initHeader() {
   header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('pointerenter', () => sfxTick(1800)));
 }
 
+let fromPageTransition = false;
+
 /**
  * Preloader com progresso real (promises de assets) + mínimo de tempo.
- * Resolve quando a cortina abriu.
+ * Quando viemos de uma transição interna entre páginas, pula o preloader
+ * e aguarda apenas as tasks essenciais sob as faixas coloridas.
  */
 export async function runPreloader(tasks = [], { minTime = 1400 } = {}) {
   const el = document.querySelector('.preloader');
+  const skip = sessionStorage.getItem('fc-skip-preload') === '1';
+  if (skip) sessionStorage.removeItem('fc-skip-preload');
+
+  if (fromPageTransition || skip) {
+    el?.remove();
+    await Promise.all(tasks.map((t) => Promise.resolve(t).catch(() => {})));
+    startScroll();
+    return { fromTransition: fromPageTransition };
+  }
+
   const count = el.querySelector('.preloader-count span');
   const bar = el.querySelector('.preloader-bar i');
   const state = { p: 0 };
@@ -161,7 +175,7 @@ export async function runPreloader(tasks = [], { minTime = 1400 } = {}) {
     tl.to(el.querySelectorAll('.preloader-inner, .preloader-tip, .preloader-count'), { opacity: 0, y: -30, duration: 0.5, ease: 'power3.in', stagger: 0.05 })
       .to(el.querySelector('.top'), { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=0.1')
       .to(el.querySelector('.bottom'), { yPercent: 100, duration: 1.1, ease: 'expo.inOut' }, '<')
-      .add(() => { el.style.pointerEvents = 'none'; startScroll(); resolve(); }, '-=0.75');
+      .add(() => { el.style.pointerEvents = 'none'; startScroll(); resolve({ fromTransition: false }); }, '-=0.75');
   });
 }
 
@@ -171,11 +185,12 @@ export function initPageTransitions() {
   if (!wipe) return;
   const bars = wipe.querySelectorAll('i');
 
-  // Saída da página anterior (se viemos por transição)
+  // Mantém as faixas cobrindo a tela até a nova página posicionar e revelar
   if (sessionStorage.getItem('fc-wipe')) {
     sessionStorage.removeItem('fc-wipe');
+    fromPageTransition = true;
+    document.querySelector('.preloader')?.remove();
     gsap.set(bars, { scaleY: 1, transformOrigin: 'top' });
-    gsap.to(bars, { scaleY: 0, duration: 0.9, ease: 'expo.inOut', stagger: 0.05, delay: 0.1 });
   }
 
   document.addEventListener('click', (e) => {
@@ -183,8 +198,7 @@ export function initPageTransitions() {
     if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
-    const samePage = url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') === location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-    if (samePage) return;
+    if (normalizePath(url.pathname) === normalizePath(location.pathname)) return;
     e.preventDefault();
     if (reducedMotion) { location.href = a.href; return; }
     sessionStorage.setItem('fc-wipe', '1');
@@ -193,11 +207,20 @@ export function initPageTransitions() {
   });
 }
 
+/** Levanta as faixas coloridas após uma transição interna entre páginas. */
+export function revealPageTransition() {
+  if (!fromPageTransition) return;
+  fromPageTransition = false;
+  const bars = document.querySelectorAll('.page-wipe i');
+  if (!bars.length) return;
+  gsap.to(bars, { scaleY: 0, duration: 0.85, ease: 'expo.inOut', stagger: 0.045, delay: 0.05 });
+}
+
 /** Modal de vídeo — o arquivo só é baixado ao abrir. */
 export function initVideoModal(src, poster) {
   const modal = document.createElement('div');
   modal.className = 'video-modal';
-  modal.innerHTML = `<button class="close" aria-label="Fechar vídeo" data-hover>✕</button><video playsinline controls preload="none" poster="${poster}"></video>`;
+  modal.innerHTML = `<button class="close" aria-label="Fechar vídeo" data-hover>✕</button><video playsinline controls loop preload="none" poster="${poster}"></video>`;
   document.body.appendChild(modal);
   const video = modal.querySelector('video');
 
